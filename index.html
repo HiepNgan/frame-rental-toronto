@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Camera rentals in Toronto.">
+  <title>Frame Rental Toronto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+<div id="public-site">
+  <header class="site-header">
+    <a class="brand" href="#top">◉ Frame Rental <small>TORONTO</small></a>
+    <nav><a href="#cameras">Cameras</a><a href="#how">How it works</a><a href="#policy">Policy</a></nav>
+    <a class="nav-cta" href="#cameras">Book gear</a>
+  </header>
+  <main id="top">
+    <section class="hero wrap">
+      <div><p class="eyebrow">CAMERA RENTALS · TORONTO</p><h1>Make every<br><em>moment count.</em></h1>
+        <p class="lead">Rent a camera for your next adventure, celebration or creative project. Premium gear without the commitment.</p>
+        <a class="button dark" href="#cameras">Explore cameras ↗</a><p class="muted small">North York, Toronto · Pickup by appointment</p></div>
+      <div class="hero-photo"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85" alt="Camera"></div>
+    </section>
+    <section class="wrap section" id="cameras">
+      <p class="eyebrow">THE COLLECTION</p><h2>Find your perfect camera.</h2>
+      <div class="products">
+        <article class="product"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1000&q=85" alt="Camera">
+          <div><p class="eyebrow">MIRRORLESS CAMERA</p><h3>Canon EOS R50</h3><p class="muted">For travel, portraits, celebrations and everyday photography.</p>
+          <p class="price">$40 / 6 hours · $50 / 24 hours</p><p class="muted small">2 days $85 · 3 days $120 · Extra day +$30<br>Refundable deposit: $500 CAD</p>
+          <button class="button dark book" data-camera="Canon EOS R50" data-deposit="500">Request booking ↗</button></div>
+        </article>
+        <article class="product"><img src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&w=1000&q=85" alt="Compact camera">
+          <div><p class="eyebrow">VLOGGING CAMERA</p><h3>DJI Osmo Pocket 3</h3><p class="muted">Smooth handheld video for trips, vlogs and short-form content.</p>
+          <p class="price">$40 / 6 hours · $50 / 24 hours</p><p class="muted small">2 days $85 · 3 days $120 · Extra day +$30<br>Refundable deposit: $400 CAD</p>
+          <button class="button dark book" data-camera="DJI Osmo Pocket 3" data-deposit="400">Request booking ↗</button></div>
+        </article>
+      </div>
+    </section>
+    <section class="steps" id="how"><div class="wrap"><p class="eyebrow">SIMPLE RENTALS</p><h2>From booking to shooting.</h2>
+      <div class="steps-grid"><div><b>01</b><h3>Choose your gear</h3><p>Pick a camera and rental duration.</p></div><div><b>02</b><h3>Request a reservation</h3><p>Send your details and preferred pickup time.</p></div><div><b>03</b><h3>Pick up & enjoy</h3><p>Meet by appointment in North York, Toronto.</p></div></div></div></section>
+    <section class="wrap policy" id="policy"><div><p class="eyebrow">GOOD TO KNOW</p><h2>Rental policy<br>& deposit.</h2></div>
+      <p>Booking requests require confirmation. Rental fee and refundable security deposit are arranged before pickup. Bring valid photo ID. Equipment is checked at pickup and return; damage or late returns may incur charges. No payment is collected online.</p></section>
+  </main>
+  <footer class="footer">◉ Frame Rental Toronto <span>North York, Toronto · Pickup by appointment</span><a href="/admin">Admin</a></footer>
+</div>
+
+<section id="admin-app" class="admin-shell" hidden>
+  <aside class="sidebar"><a class="brand" href="/">◉ Frame Rental <small>ADMIN</small></a>
+    <nav id="admin-nav" hidden><button data-view="overview" class="active">Overview</button><button data-view="bookings">Bookings</button><button data-view="cameras">Cameras & pricing</button></nav>
+    <button id="logout" class="logout" hidden>Log out</button>
+  </aside>
+  <main class="admin-main">
+    <div id="admin-login" class="login-card">
+      <p class="eyebrow">PRIVATE AREA</p><h1>Admin login.</h1><p class="muted">Sign in to manage rental requests.</p>
+      <form id="login-form"><label>Email<input name="email" type="email" required autocomplete="username"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button class="button dark" type="submit">Sign in</button><p id="login-message" class="message"></p></form>
+      <a class="back-link" href="/">← Back to website</a>
+    </div>
+    <div id="admin-content" hidden>
+      <header class="admin-top"><div><p class="eyebrow">FRAME RENTAL TORONTO</p><h1 id="view-title">Overview</h1></div><span id="admin-email" class="muted small"></span></header>
+      <div id="admin-message" class="message"></div>
+      <section id="view-overview" class="admin-view">
+        <div class="stats"><article><span>Total requests</span><strong id="stat-total">—</strong></article><article><span>Pending</span><strong id="stat-pending">—</strong></article><article><span>Confirmed</span><strong id="stat-confirmed">—</strong></article><article><span>Potential rental value</span><strong id="stat-value">—</strong></article></div>
+        <div class="panel"><div class="panel-heading"><h2>Recent booking requests</h2><button class="button light" id="refresh-overview">Refresh</button></div><div id="recent-bookings" class="table-wrap"></div></div>
+      </section>
+      <section id="view-bookings" class="admin-view" hidden><div class="panel"><div class="panel-heading"><h2>All bookings</h2><button class="button light" id="refresh-bookings">Refresh</button></div><div id="all-bookings" class="table-wrap"></div></div></section>
+      <section id="view-cameras" class="admin-view" hidden><div class="panel"><h2>Camera inventory</h2><p class="muted">Initial camera details and pricing. Edit these values in the Supabase <code>cameras</code> table for now.</p><div id="camera-list"></div></div></section>
+    </div>
+  </main>
+</section>
+
+<dialog id="booking-dialog"><form id="booking-form"><button type="button" class="close" aria-label="Close">×</button><p class="eyebrow">RENTAL REQUEST</p><h2>Book your camera.</h2><p id="selected-camera" class="muted"></p>
+  <label>Your name<input name="customer_name" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Phone<input name="phone" type="tel" required></label>
+  <label>Rental duration<select name="duration" required><option value="6 hours">6 hours — $40</option><option value="24 hours">24 hours — $50</option><option value="2 days">2 days — $85</option><option value="3 days">3 days — $120</option><option value="4 days">4 days — $150</option></select></label>
+  <label>Pickup date<input name="pickup_date" type="date" required></label><label>Pickup time<input name="pickup_time" type="time" required></label>
+  <p id="deposit-note" class="muted small"></p><button class="button dark" type="submit">Send booking request ↗</button><p id="booking-message" class="message"></p></form></dialog>
+</body></html>
